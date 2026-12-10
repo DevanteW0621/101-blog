@@ -1,0 +1,31 @@
+body{
+    font-family: arial;
+}
+
+header{
+    background-color: black;
+    color:white;
+}
+a{
+    color:blue
+}
+img{}
+    max-width: 100%;
+
+.navigation{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}.lg-text{
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.sm-text{
+    font-size: 14px;
+    color:gray;
+    text-align: center;
+}.sm-img{
+    width: 600px;
+}
