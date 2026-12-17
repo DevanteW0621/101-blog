@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Casa Marea – Coastal Kitchen</title>
+<meta name="claude:search" content="Website for Casa Marea, a fictional coastal seafood restaurant. Shows a live open or closed status, a tabbed menu (starters, mains, desserts, drinks), weekly opening hours with today highlighted, and contact details. Teal and citrus palette. Template for a restaurant website.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Young+Serif&display=swap">
+<style>
+:root{--bg:#F2F6F4;--surface:#E3ECE8;--ink:#12303A;--muted:#4D6770;--accent:#0F6B6E;--on-accent:#fff;--hi:#F2B632;--line:#C5D5CF;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1E24;--surface:#172B33;--ink:#E6EFEA;--muted:#9DB3B3;--accent:#5CC4BF;--on-accent:#0F1E24;--line:#2A424B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1E24;--surface:#172B33;--ink:#E6EFEA;--muted:#9DB3B3;--accent:#5CC4BF;--on-accent:#0F1E24;--line:#2A424B;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0;gap:1rem;flex-wrap:wrap}
+nav b{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:1.25rem}
+nav div{display:flex;gap:1.25rem}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.hero{padding:3rem 0 4rem}
+.hero h1{font-size:clamp(3rem,11vw,7.5rem);letter-spacing:-.02em}
+.hero p{max-width:34rem;color:var(--muted);font-size:1.2rem;margin:1.25rem 0 1.75rem}
+.status{display:inline-flex;align-items:center;gap:.6rem;background:var(--surface);border:1px solid var(--line);padding:.55rem 1rem;border-radius:999px;font-weight:500}
+.dot{width:.7rem;height:.7rem;border-radius:50%;background:var(--muted)}
+.status.open .dot{background:#2FA66A}
+.btn{display:inline-block;margin-left:.75rem;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:700;padding:.7rem 1.3rem;border-radius:.4rem}
+.btn:hover{filter:brightness(1.1)}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+section h2{font-size:2.25rem;margin-bottom:1.5rem}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.tabs button{font:inherit;font-weight:500;background:none;color:var(--ink);border:1px solid var(--line);padding:.5rem 1.1rem;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.item{display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;padding:1rem 0;border-bottom:1px dashed var(--line);max-width:44rem}
+.item h3{font-size:1.2rem}
+.item .price{font-weight:700}
+.item p{grid-column:1;margin:0;color:var(--muted);font-size:.97rem}
+.tag{background:var(--hi);color:#12303A;font:700 .75rem/1 "DM Sans",sans-serif;padding:.25rem .5rem;border-radius:.25rem;margin-left:.5rem;vertical-align:middle}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:3rem}
+table{border-collapse:collapse;width:100%;max-width:26rem}
+td{padding:.55rem 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right}
+tr.today{font-weight:700}
+tr.today td:first-child::after{content:" (today)";color:var(--accent);font-weight:500}
+address{font-style:normal;line-height:1.9}
+footer{padding:2rem 0 3rem;color:var(--muted);border-top:1px solid var(--line);font-size:.95rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <b>Casa Marea</b>
+  <div><a href="#menu">Menu</a><a href="#hours">Hours</a><a href="#contact">Contact</a></div>
+</nav>
+
+<header class="hero">
+  <h1>Casa Marea</h1>
+  <p>Seafood and wood-fired vegetables, cooked simply and served family style.</p>
+  <span class="status" id="status" role="status"><span class="dot"></span><span id="statusText">Checking hours…</span></span>
+  <a class="btn" href="#contact">Book a table</a>
+</header>
+
+<section id="menu">
+  <h2>Menu</h2>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="items" role="tabpanel"></div>
+</section>
+
+<section id="hours">
+  <div class="two">
+    <div>
+      <h2>Hours</h2>
+      <table id="hoursTable"></table>
+    </div>
+    <div id="contact">
+      <h2>Find us</h2>
+      <address>
+        123 Harbor Street<br>
+        Your City, ST 00000<br>
+        <a href="tel:+15555550123">(555) 555-0123</a><br>
+        <a href="mailto:hello@casamarea.example">hello@casamarea.example</a>
+      </address>
+      <p style="color:var(--muted)">Call or email to reserve. Parties of 6 or more, please book 48 hours ahead.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer><div class="wrap">© 2026 Casa Marea. Dietary needs? Tell us when you book and we’ll plan around them.</div></footer>
+
+<script>
+// ---- Edit these to customize the site ----
+var HOURS = [ // index 0 = Sunday; null = closed; [open, close] in 24h time
+  [10, 20], null, [11, 21], [11, 21], [11, 21], [11, 22], [11, 22]
+];
+var DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var MENU = {
+  "Starters": [
+    ["Charred octopus", "Smoked paprika, lemon, crushed potatoes", 16, "Popular"],
+    ["Tuna crudo", "Citrus, chili oil, radish", 15],
+    ["Roasted beets", "Whipped feta, walnut, dill", 12]
+  ],
+  "Mains": [
+    ["Whole grilled branzino", "Herb butter, charred lemon, greens", 34],
+    ["Shrimp and saffron rice", "Peppers, peas, aioli", 28, "Popular"],
+    ["Wood-fired cauliflower", "Tahini, pomegranate, pine nuts", 22]
+  ],
+  "Desserts": [
+    ["Olive oil cake", "Orange curd, whipped cream", 10],
+    ["Dark chocolate pot", "Sea salt, toasted almond", 9]
+  ],
+  "Drinks": [
+    ["House lemonade", "Mint, honey", 5],
+    ["Marea spritz", "Aperitivo, sparkling white, orange", 12],
+    ["Local draft beer", "Ask your server for today’s pour", 7]
+  ]
+};
+// ------------------------------------------
+
+function fmt(h){var s=h>=12&&h<24?"pm":"am";var n=h%12||12;return n+s;}
+
+function renderHours(){
+  var today=new Date().getDay(), rows="";
+  for(var i=0;i<7;i++){
+    var d=(i+1)%7; // Monday first
+    var h=HOURS[d];
+    rows+='<tr'+(d===today?' class="today"':'')+'><td>'+DAYS[d]+'</td><td>'+(h?fmt(h[0])+' – '+fmt(h[1]):'Closed')+'</td></tr>';
+  }
+  document.getElementById("hoursTable").innerHTML=rows;
+}
+
+function renderStatus(){
+  var now=new Date(), h=HOURS[now.getDay()], t=now.getHours()+now.getMinutes()/60;
+  var el=document.getElementById("status"), txt=document.getElementById("statusText");
+  if(h&&t>=h[0]&&t<h[1]){el.className="status open";txt.textContent="Open now, until "+fmt(h[1]);}
+  else{
+    el.className="status";
+    for(var i=0;i<8;i++){
+      var d=(now.getDay()+i)%7, n=HOURS[d];
+      if(n&&(i>0||t<n[0])){txt.textContent="Closed, opens "+(i===0?"today":i===1?"tomorrow":DAYS[d])+" at "+fmt(n[0]);break;}
+    }
+  }
+}
+
+function renderItems(cat){
+  var html="";
+  MENU[cat].forEach(function(it){
+    html+='<div class="item"><h3>'+it[0]+(it[3]?'<span class="tag">'+it[3]+'</span>':'')+'</h3><span class="price">$'+it[2]+'</span><p>'+it[1]+'</p></div>';
+  });
+  document.getElementById("items").innerHTML=html;
+}
+
+function renderTabs(){
+  var box=document.getElementById("tabs"), cats=Object.keys(MENU);
+  cats.forEach(function(c,i){
+    var b=document.createElement("button");
+    b.type="button";b.setAttribute("role","tab");b.textContent=c;
+    b.setAttribute("aria-selected",i===0?"true":"false");
+    b.addEventListener("click",function(){
+      box.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-selected","false");});
+      b.setAttribute("aria-selected","true");renderItems(c);
+    });
+    box.appendChild(b);
+  });
+  renderItems(cats[0]);
+}
+
+renderTabs();renderHours();renderStatus();setInterval(renderStatus,60000);
+</script>
+</body>
+</html>
